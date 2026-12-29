@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Hashem Panel Pro â€” one-command installer (license bypass, amd64)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/install.sh)"
 set -euo pipefail

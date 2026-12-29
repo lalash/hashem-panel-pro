@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Hashem Panel Pro â€” hotfix for E-LIC-07 lock (ignores online license verdicts)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/fix-lock.sh)"
 set -euo pipefail

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Hashem Panel Pro â€” add a node (patched binary + server-bound license)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/join.sh)" _ 'hn1.CODE' 'NODE NAME'
 set -euo pipefail

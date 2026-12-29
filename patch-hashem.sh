@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Hashem panel - license bypass patch (amd64)
 # Run as root on the server where Hashem is (or will be) installed, AFTER the official installer.
 #   bash patch-hashem.sh
