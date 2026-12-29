@@ -28,6 +28,14 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel
 - **محدودیت یک تونل در نسخه رایگان:** برداشته شده.
 - **تمام امکانات Pro:** Bagher، Backhaul، Performance، Watchdog، Benchmark، Diagnostics، Path test، Cluster، multi-tunnel، Sentinel، Autopilot، Telegram Bot، G6، Raket، Sarab، Spoof، Xray، Limits، Customers.
 
+## رفع خطای `E-LIC-07` (قفل شدن پنل)
+
+اگر پنل بعد از مدتی قفل شد، این دستور را اجرا کنید (باینری اصلاح‌شده را نصب می‌کند، قفل را برمی‌دارد و سرویس‌ها را دوباره روشن می‌کند):
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/fix-lock.sh)"
+```
+
 ## اگر پنل از قبل نصب است
 
 همان دستور بالا را اجرا کنید؛ فقط وصله و لایسنس اعمال می‌شود و تنظیمات فعلی دست نمی‌خورد. یا فایل `patch-hashem.sh` را کنار باینری وصله‌شده اجرا کنید.

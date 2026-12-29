@@ -6,7 +6,7 @@ set -euo pipefail
 REPO="lalash/hashem-panel-pro"
 TAG="v3.7.0"
 PATCHED_URL="https://github.com/${REPO}/releases/download/${TAG}/gre-panel-linux-amd64"
-PATCHED_SHA="1e554fbc3769cedfbab7105ad89da5bce6c6d95d6c24545fadd98548e2d4a7ad"
+PATCHED_SHA="ba0d0dba190cf80b0d8bff72c3e996aeee55e5f494488d5b5dd3a268c9e32d4a"
 OFFICIAL_HASHEM_URL="https://github.com/pdnczone/hashem-panel/releases/download/v3.7.0/hashem.sh"
 OFFICIAL_HASHEM_SHA="325b545b7425792cd93281208343243621a4316c50a4196831c2547430e5688a"
 BIN="/usr/local/bin/gre-panel"
@@ -91,9 +91,16 @@ ok "License key generated for machine hash ${M_HASH}"
 # ---------------------------------------------------------------------------
 # 4) Restart the panel and print the result
 # ---------------------------------------------------------------------------
+/usr/local/bin/hashem license unlock >/dev/null 2>&1 || true
 systemctl daemon-reload 2>/dev/null || true
+systemctl reset-failed 2>/dev/null || true
 systemctl enable gre-panel 2>/dev/null || true
 systemctl restart gre-panel 2>/dev/null || true
+for u in /etc/systemd/system/hashem-*.service; do
+    [[ -f "$u" ]] || continue
+    systemctl reset-failed "$(basename "$u")" 2>/dev/null || true
+    systemctl start "$(basename "$u")" 2>/dev/null || true
+done
 sleep 3
 
 echo
