@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# Hashem Panel Pro — hotfix for E-LIC-07 lock (ignores online license verdicts)
+﻿#!/usr/bin/env bash
+# Hashem Panel Pro â€” hotfix for E-LIC-07 lock (ignores online license verdicts)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/fix-lock.sh)"
 set -euo pipefail
 
@@ -34,7 +34,7 @@ RAW_ID=""
 [[ -z "$RAW_ID" && -f /var/lib/dbus/machine-id ]] && RAW_ID="$(tr -d '[:space:]' < /var/lib/dbus/machine-id)"
 [[ -n "$RAW_ID" ]] || die "cannot read machine-id"
 M_HASH="$(printf 'hashem-lic-v1:%s' "$RAW_ID" | sha256sum | awk '{print substr($1,1,32)}')"
-PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":4102444800,"pro_features":["*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
+PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":0,"pro_features":["*","direct"],"features":["sentinel","*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
 SIG="$(printf 'A%.0s' $(seq 1 86))=="
 TOKEN="${PAYLOAD}.${SIG}"
 mkdir -p "$CONF"; chmod 700 "$CONF"

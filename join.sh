@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# Hashem Panel Pro — add a node (patched binary + server-bound license)
+﻿#!/usr/bin/env bash
+# Hashem Panel Pro â€” add a node (patched binary + server-bound license)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/join.sh)" _ 'hn1.CODE' 'NODE NAME'
 set -euo pipefail
 
@@ -39,7 +39,7 @@ if [[ ! -x /usr/local/bin/hashem || ! -x "$BIN" ]]; then
 fi
 
 if grep -q '"role": *"node"' "${CONF}/node.json" 2>/dev/null; then
-    say "This server is already a joined node — skipping node-join and only applying the patch."
+    say "This server is already a joined node â€” skipping node-join and only applying the patch."
 else
     say "Joining the node to the central..."
     if [[ -n "$NAME" ]]; then
@@ -70,7 +70,7 @@ RAW_ID=""
 [[ -z "$RAW_ID" && -f /var/lib/dbus/machine-id ]] && RAW_ID="$(tr -d '[:space:]' < /var/lib/dbus/machine-id)"
 [[ -n "$RAW_ID" ]] || die "cannot read machine-id"
 M_HASH="$(printf 'hashem-lic-v1:%s' "$RAW_ID" | sha256sum | awk '{print substr($1,1,32)}')"
-PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":4102444800,"pro_features":["*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
+PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":0,"pro_features":["*","direct"],"features":["sentinel","*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
 SIG="$(printf 'A%.0s' $(seq 1 86))=="
 TOKEN="${PAYLOAD}.${SIG}"
 mkdir -p "$CONF"; chmod 700 "$CONF"; umask 077

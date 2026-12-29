@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# Hashem Panel Pro — one-command installer (license bypass, amd64)
+﻿#!/usr/bin/env bash
+# Hashem Panel Pro â€” one-command installer (license bypass, amd64)
 #   sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/install.sh)"
 set -euo pipefail
 
@@ -29,7 +29,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 # 1) Install the official Hashem panel first if it is not installed yet
 # ---------------------------------------------------------------------------
 if [[ ! -x "$BIN" || ! -x /usr/local/bin/hashem ]]; then
-    say "Hashem is not installed yet — installing the official panel (non-interactive)..."
+    say "Hashem is not installed yet â€” installing the official panel (non-interactive)..."
     curl -fsSL --connect-timeout 15 --max-time 120 -o "$TMP/hashem.sh" "$OFFICIAL_HASHEM_URL" \
         || curl -fsSL --connect-timeout 15 --max-time 120 -o "$TMP/hashem.sh" "https://raw.githubusercontent.com/pdnczone/hashem-panel/v3.7.0/hashem.sh" \
         || die "Could not download hashem.sh"
@@ -45,7 +45,7 @@ if [[ ! -x "$BIN" || ! -x /usr/local/bin/hashem ]]; then
     bash /usr/local/bin/hashem </dev/null || true
     ok "Official panel installed"
 fi
-[[ -x "$BIN" ]] || die "Official installer did not produce $BIN — check /var/log/hashem/install.log"
+[[ -x "$BIN" ]] || die "Official installer did not produce $BIN â€” check /var/log/hashem/install.log"
 
 # ---------------------------------------------------------------------------
 # 2) Download and install the patched gre-panel binary
@@ -75,7 +75,7 @@ fi
 [[ -n "$RAW_ID" ]] || die "Could not read /etc/machine-id"
 
 M_HASH="$(printf 'hashem-lic-v1:%s' "$RAW_ID" | sha256sum | awk '{print substr($1,1,32)}')"
-PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":4102444800,"pro_features":["*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
+PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":0,"pro_features":["*","direct"],"features":["sentinel","*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
 SIG="$(printf 'A%.0s' $(seq 1 86))=="
 TOKEN="${PAYLOAD}.${SIG}"
 
@@ -112,4 +112,4 @@ echo
 /usr/local/bin/hashem show-panel-url 2>/dev/null || true
 echo
 echo "Run 'hashem' anytime for the management menu."
-echo "Note: 'hashem update' replaces the binary with the official one — just re-run this installer afterwards."
+echo "Note: 'hashem update' replaces the binary with the official one â€” just re-run this installer afterwards."

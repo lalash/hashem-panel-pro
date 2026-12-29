@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Hashem panel - license bypass patch (amd64)
 # Run as root on the server where Hashem is (or will be) installed, AFTER the official installer.
 #   bash patch-hashem.sh
@@ -37,7 +37,7 @@ fi
 if [[ -z "$RAW_ID" ]]; then echo "Could not read /etc/machine-id" >&2; exit 1; fi
 
 M_HASH="$(printf 'hashem-lic-v1:%s' "$RAW_ID" | sha256sum | awk '{print substr($1,1,32)}')"
-PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":4102444800,"pro_features":["*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
+PAYLOAD="$(printf '{"customer":"Hashem Pro","expires_at":0,"pro_features":["*","direct"],"features":["sentinel","*"],"machine_hash":"%s"}' "$M_HASH" | base64 | tr -d '\n=')"
 SIG="$(printf 'A%.0s' $(seq 1 86))=="
 TOKEN="${PAYLOAD}.${SIG}"
 
