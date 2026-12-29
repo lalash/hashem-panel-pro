@@ -41,7 +41,7 @@ mkdir -p "$CONF"; chmod 700 "$CONF"
 umask 077
 printf '%s' "$TOKEN" > "${CONF}/license.key"
 [[ -d /etc/hashem ]] && printf '%s' "$TOKEN" > /etc/hashem/license.key
-rm -f "${CONF}/license.locked"
+rm -f "${CONF}/license.locked" "${CONF}/license_lock.json" "${CONF}/license_status.json"
 "$BIN" license activate "$TOKEN" >/dev/null 2>&1 || true
 
 # Lift the lock drop-ins and restart
