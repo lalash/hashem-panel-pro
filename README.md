@@ -36,6 +36,16 @@ sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/fix-lock.sh)"
 ```
 
+## افزودن نود (Node) با نسخهٔ وصله‌شده
+
+دستوری که پنل مرکزی برای افزودن نود می‌دهد از ریپوی رسمی نصب می‌کند. به‌جای آن، روی سرور نود جدید این دستور را با همان کد و نام اجرا کنید:
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/lalash/hashem-panel-pro/main/join.sh)" _ 'hn1.CODE' 'NODE NAME'
+```
+
+این اسکریپت اول نود را به پنل مرکزی وصل می‌کند، سپس باینری وصله‌شده (پنل یا node core) و لایسنس مخصوص همان سرور را نصب می‌کند.
+
 ## اگر پنل از قبل نصب است
 
 همان دستور بالا را اجرا کنید؛ فقط وصله و لایسنس اعمال می‌شود و تنظیمات فعلی دست نمی‌خورد. یا فایل `patch-hashem.sh` را کنار باینری وصله‌شده اجرا کنید.
