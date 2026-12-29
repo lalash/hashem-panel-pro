@@ -38,11 +38,15 @@ if [[ ! -x /usr/local/bin/hashem || ! -x "$BIN" ]]; then
     ln -sf /usr/local/bin/hashem.sh /usr/local/bin/gre.sh 2>/dev/null || true
 fi
 
-say "Joining the node to the central..."
-if [[ -n "$NAME" ]]; then
-    bash /usr/local/bin/hashem node-join "$CODE" --name "$NAME" </dev/null || true
+if grep -q '"role": *"node"' "${CONF}/node.json" 2>/dev/null; then
+    say "This server is already a joined node — skipping node-join and only applying the patch."
 else
-    bash /usr/local/bin/hashem node-join "$CODE" </dev/null || true
+    say "Joining the node to the central..."
+    if [[ -n "$NAME" ]]; then
+        bash /usr/local/bin/hashem node-join "$CODE" --name "$NAME" </dev/null || true
+    else
+        bash /usr/local/bin/hashem node-join "$CODE" </dev/null || true
+    fi
 fi
 [[ -x "$BIN" ]] || die "node-join did not install $BIN"
 
